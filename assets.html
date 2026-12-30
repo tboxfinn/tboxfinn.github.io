@@ -1,149 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Assets | Hugo Valladolid</title>
-<link rel="icon" type="image/png" href="images/LogoPNG.png" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js" } }
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unity Assets | Hugo Valladolid</title>
+  <link rel="icon" type="image/png" href="images/LogoPNG.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="subpage.css" />
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('tbox_theme') || 'dark');
+        document.documentElement.setAttribute('lang', localStorage.getItem('tbox_lang') || 'en');
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body>
-
-  <div id="scene-fallback" aria-hidden="true"><div class="silhouette"></div></div>
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div id="page-veil" aria-hidden="true"></div>
-
-  <nav>
-    <a class="nav-brand" href="index.html" id="egg-logo" title="Tboxfinn">
-      <img src="images/LogoPNG.png" alt="Tboxfinn logo" />
-      TBOXFINN
+<body class="sp-page">
+  <nav class="sp-nav">
+    <a href="index.html" class="brand-chip">
+      <img src="images/LogoPNG.png" alt="Tboxfinn logo" class="brand-pixel" />
+      <span class="brand-name">TBOXFINN</span>
+      <span class="brand-jp">自販機</span>
     </a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+    <div class="sp-links">
+      <a href="index.html">Machine</a>
       <a href="about.html">About</a>
       <a href="projects.html">Projects</a>
-      <a href="assets.html" class="active">Assets</a>
+      <a href="assets.html" class="is-active">Assets</a>
       <a href="contact.html">Contact</a>
-      <button id="theme-toggle" aria-label="Toggle dark mode">
-        <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-        </svg>
-        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-        </svg>
-      </button>
-      <button class="hamburger" id="mobile-menu-button" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
+    </div>
+    <div class="topbar-controls">
+      <button type="button" class="pill-toggle" id="sp-lang"><span class="lang-opt" data-lang-opt="en">EN</span><span class="pill-sep">/</span><span class="lang-opt" data-lang-opt="es">ES</span></button>
+      <button type="button" class="icon-toggle" id="sp-theme" aria-label="Toggle theme">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </nav>
 
-  <div class="mobile-menu fixed top-0 right-0 h-full w-64 z-50 border-l" style="background: var(--nav-bg); backdrop-filter: blur(10px); border-color: var(--border);" id="mobile-menu">
-    <div class="pt-24 px-6 h-full">
-      <div class="flex flex-col space-y-5">
-        <a href="index.html" class="text-lg">Home</a>
-        <a href="about.html" class="text-lg">About</a>
-        <a href="projects.html" class="text-lg">Projects</a>
-        <a href="assets.html" class="active text-lg">Assets</a>
-        <a href="contact.html" class="text-lg">Contact</a>
+  <main class="sp-container">
+    <article class="sp-window">
+      <header class="koi-window-bar">
+        <div class="koi-dots"><span class="koi-dot dot-close"></span><span class="koi-dot dot-amber"></span><span class="koi-dot dot-green"></span></div>
+        <div class="koi-bar-meta"><span class="koi-slot-badge" style="background:#FFA300">A3</span><span class="koi-bar-title">Unity Asset Store Tools</span></div>
+        <a href="index.html#A3" class="koi-nav-btn" style="text-decoration:none">Open in Machine ↗</a>
+      </header>
+      <div class="koi-accent-line"></div>
+      <div class="sp-window-body">
+        <div class="catalog-toolbar">
+          <input type="search" class="catalog-search" id="sp-search" placeholder="Filter 19 Unity tools…" />
+          <span class="mono-label" id="sp-count"></span>
+        </div>
+        <div class="catalog-grid" id="sp-assets-grid"></div>
       </div>
-    </div>
-  </div>
-  <div class="mobile-menu-overlay fixed inset-0 z-40 hidden" id="mobile-menu-overlay" style="background-color: rgba(0,0,0,0.5);"></div>
-
-  <div id="hud" aria-hidden="true">
-    <div class="row"><span class="label">Visible</span><span class="val" id="hud-build">100%</span></div>
-    <div class="row"><span class="label">Discoveries</span><span class="val" id="hud-disc">0/3</span></div>
-  </div>
-  <div id="toasts" aria-hidden="true"></div>
-
-  <main>
-
-    <!-- ═══════════ HEADER ═══════════ -->
-    <section class="page-header">
-      <p class="eyebrow reveal">Assets</p>
-      <h2 class="reveal" style="font-size: clamp(2.4rem, 6vw, 3.6rem);">MY ASSETS</h2>
-      <p class="reveal reveal-delay-1" style="max-width: 44ch;">Tools, systems, and components I've developed for the game development community. Helping other developers create amazing experiences faster and more efficiently.</p>
-    </section>
-
-    <!-- ═══════════ UNITY ASSET STORE (dinámico) ═══════════ -->
-    <section class="reveal">
-      <p class="eyebrow">01 — Unity Asset Store</p>
-      <h2>Tools for the community</h2>
-      <p style="margin-bottom: 1.6rem;">These assets help other developers create better games faster.</p>
-      <div id="assets-container" class="grid-3"><!-- renderizado por scripts.js desde assets-data.js --></div>
-      <!-- Botón "ver más" (oculto si hay 9 o menos) -->
-      <div class="cta-block" id="assets-more-wrap" style="display: none;">
-        <button class="btn btn-ghost" id="assets-more-btn">View all assets →</button>
-      </div>
-    </section>
-
-    <!-- ═══════════ ESTADÍSTICAS ═══════════ -->
-    <section class="reveal">
-      <p class="eyebrow">02 — Asset Performance</p>
-      <h2>Impact</h2>
-      <p style="margin-bottom: 1.6rem;">My assets have helped thousands of developers worldwide create amazing experiences.</p>
-      <div class="stats-grid">
-        <div class="stat"><div class="num" id="stat-assets">—</div><div class="label">Published Assets</div></div>
-        <div class="stat"><div class="num">100+</div><div class="label">Total Downloads</div></div>
-        <div class="stat"><div class="num" id="stat-rating">—</div><div class="label">Average Rating</div></div>
-        <div class="stat"><div class="num" id="stat-reviews">—</div><div class="label">Total Reviews</div></div>
-      </div>
-    </section>
-
-    <!-- ═══════════ CTA ═══════════ -->
-    <section class="cta-block reveal">
-      <h2>Need a Custom Asset?</h2>
-      <p>I also create custom tools and systems for specific project needs. Let's discuss how I can help accelerate your development workflow.</p>
-      <a class="btn btn-primary" href="contact.html">Get Custom Development</a>
-    </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2020-2026 HUGO VALLADOLID · <span class="heart" id="egg-heart" title="♥">♥</span></p>
-  </footer>
+  <footer class="sp-footer">© 2020–2026 HUGO VALLADOLID · <a href="index.html" style="color:var(--accent);text-decoration:none">TBOXFINN JIHANKI</a></footer>
 
-<script>
-  document.documentElement.classList.add('js');
+  <script src="assets-data.js"></script>
+  <script src="portfolio-data.js"></script>
+  <script>
+    (function () {
+      const D = window.PORTFOLIO_DATA;
+      let lang = localStorage.getItem('tbox_lang') || 'en';
+      let theme = localStorage.getItem('tbox_theme') || 'dark';
+      let q = '';
 
-  (function initTheme() {
-    var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-    var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
-    var theme = read('theme');
-    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var current = theme || (systemDark ? 'night' : 'day');
-    document.body.classList.toggle('dark-mode', current === 'night');
-
-    var toggles = document.querySelectorAll('#theme-toggle, #mobile-theme-toggle');
-    toggles.forEach(function (btn) {
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        current = current === 'day' ? 'night' : 'day';
-        document.body.classList.toggle('dark-mode', current === 'night');
-        write('theme', current);
-        window.dispatchEvent(new CustomEvent('themechange', { detail: current }));
-      });
-    });
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-      if (!read('theme')) {
-        current = e.matches ? 'night' : 'day';
-        document.body.classList.toggle('dark-mode', current === 'night');
-        window.dispatchEvent(new CustomEvent('themechange', { detail: current }));
+      function render() {
+        document.documentElement.setAttribute('lang', lang);
+        const L = D.ui[lang];
+        const input = document.getElementById('sp-search');
+        input.placeholder = L.assetsSearchPlaceholder;
+        const term = q.trim().toLowerCase();
+        const list = (typeof assetsData !== 'undefined' ? assetsData : []).filter((a) =>
+          !term || (a.title + ' ' + a.description).toLowerCase().includes(term)
+        );
+        document.getElementById('sp-count').textContent = L.assetsCountLabel(list.length);
+        document.getElementById('sp-assets-grid').innerHTML = list.map((a) => `
+          <a class="cat-card" href="${a.link}" target="_blank" rel="noopener noreferrer">
+            <div class="cat-thumb"><img src="${a.image}" alt="${a.title}" loading="lazy" /></div>
+            <div class="cat-body">
+              <h4>${a.title}</h4>
+              <p>${a.description}</p>
+              <div class="cat-foot">
+                <span class="cat-price">${a.price}</span>
+                <span>${a.rating} · ${L.assetsViewStore}</span>
+              </div>
+            </div>
+          </a>
+        `).join('');
       }
-    });
-  })();
-</script>
-
-<script src="assets-data.js"></script>
-<script src="scripts.js"></script>
-<script type="module" src="tower3d.js"></script>
+      document.getElementById('sp-search').addEventListener('input', (e) => { q = e.target.value; render(); });
+      document.getElementById('sp-lang').addEventListener('click', () => {
+        lang = lang === 'en' ? 'es' : 'en';
+        localStorage.setItem('tbox_lang', lang);
+        render();
+      });
+      document.getElementById('sp-theme').addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('tbox_theme', theme);
+        document.documentElement.setAttribute('data-theme', theme);
+      });
+      render();
+    })();
+  </script>
 </body>
 </html>

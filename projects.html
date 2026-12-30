@@ -1,225 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Projects | Hugo Valladolid</title>
-<link rel="icon" type="image/png" href="images/LogoPNG.png" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js" } }
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Hugo Valladolid</title>
+  <link rel="icon" type="image/png" href="images/LogoPNG.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="subpage.css" />
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('tbox_theme') || 'dark');
+        document.documentElement.setAttribute('lang', localStorage.getItem('tbox_lang') || 'en');
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body>
-
-  <div id="scene-fallback" aria-hidden="true"><div class="silhouette"></div></div>
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div id="page-veil" aria-hidden="true"></div>
-
-  <nav>
-    <a class="nav-brand" href="index.html" id="egg-logo" title="Tboxfinn">
-      <img src="images/LogoPNG.png" alt="Tboxfinn logo" />
-      TBOXFINN
+<body class="sp-page">
+  <nav class="sp-nav">
+    <a href="index.html" class="brand-chip">
+      <img src="images/LogoPNG.png" alt="Tboxfinn logo" class="brand-pixel" />
+      <span class="brand-name">TBOXFINN</span>
+      <span class="brand-jp">自販機</span>
     </a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+    <div class="sp-links">
+      <a href="index.html">Machine</a>
       <a href="about.html">About</a>
-      <a href="projects.html" class="active">Projects</a>
+      <a href="projects.html" class="is-active">Projects</a>
       <a href="assets.html">Assets</a>
       <a href="contact.html">Contact</a>
-      <button id="theme-toggle" aria-label="Toggle dark mode">
-        <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-        </svg>
-        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-        </svg>
-      </button>
-      <button class="hamburger" id="mobile-menu-button" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
+    </div>
+    <div class="topbar-controls">
+      <button type="button" class="pill-toggle" id="sp-lang"><span class="lang-opt" data-lang-opt="en">EN</span><span class="pill-sep">/</span><span class="lang-opt" data-lang-opt="es">ES</span></button>
+      <button type="button" class="icon-toggle" id="sp-theme" aria-label="Toggle theme">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </nav>
 
-  <div class="mobile-menu fixed top-0 right-0 h-full w-64 z-50 border-l" style="background: var(--nav-bg); backdrop-filter: blur(10px); border-color: var(--border);" id="mobile-menu">
-    <div class="pt-24 px-6 h-full">
-      <div class="flex flex-col space-y-5">
-        <a href="index.html" class="text-lg">Home</a>
-        <a href="about.html" class="text-lg">About</a>
-        <a href="projects.html" class="active text-lg">Projects</a>
-        <a href="assets.html" class="text-lg">Assets</a>
-        <a href="contact.html" class="text-lg">Contact</a>
-      </div>
-    </div>
-  </div>
-  <div class="mobile-menu-overlay fixed inset-0 z-40 hidden" id="mobile-menu-overlay" style="background-color: rgba(0,0,0,0.5);"></div>
+  <main class="sp-container" id="sp-content"></main>
 
-  <div id="hud" aria-hidden="true">
-    <div class="row"><span class="label">Visible</span><span class="val" id="hud-build">100%</span></div>
-    <div class="row"><span class="label">Discoveries</span><span class="val" id="hud-disc">0/3</span></div>
-  </div>
-  <div id="toasts" aria-hidden="true"></div>
+  <footer class="sp-footer">© 2020–2026 HUGO VALLADOLID · <a href="index.html" style="color:var(--accent);text-decoration:none">TBOXFINN JIHANKI</a></footer>
 
-  <main>
+  <script src="portfolio-data.js"></script>
+  <script>
+    (function () {
+      const D = window.PORTFOLIO_DATA;
+      let lang = localStorage.getItem('tbox_lang') || 'en';
+      let theme = localStorage.getItem('tbox_theme') || 'dark';
+      let gamesData = null;
+      const t = (o) => (typeof o === 'string' ? o : (o?.[lang] ?? o?.en ?? ''));
 
-    <!-- ═══════════ HEADER ═══════════ -->
-    <section class="page-header">
-      <p class="eyebrow reveal">Projects</p>
-      <h2 class="reveal" style="font-size: clamp(2.4rem, 6vw, 3.6rem);">MY PROJECTS</h2>
-      <p class="reveal reveal-delay-1" style="max-width: 44ch;">A collection of games and interactive experiences I've designed and developed. Each project represents a unique challenge and learning opportunity.</p>
-    </section>
+      function renderProjects() {
+        document.documentElement.setAttribute('lang', lang);
+        const featured = D.slots.filter((s) => s.type === 'project');
+        const list = gamesData ? (gamesData.display_games || gamesData.games || []) : [];
 
-    <!-- ═══════════ FEATURED: MUTANT WASTELANDS ═══════════ -->
-    <section id="mutant-wastelands" class="reveal">
-      <p class="eyebrow">01 — Featured Project / Action Roguelite</p>
-      <h2>Mutant Wastelands</h2>
-      <div class="feature-grid">
-        <div class="media">
-          <div class="project-media">
-            <video autoplay muted loop playsinline>
-              <source src="videos/VideoPoryecto2.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-        <div class="text">
-          <p>Mutant Wastelands is a post-apocalyptic action roguelite featuring procedural maps, unique mutant abilities, and challenging combat.</p>
-          <p style="margin-top: 0.8rem;"><strong>Problem Solved &amp; Metrics:</strong> I developed a scalable procedural generation system capable of creating distinct layouts dynamically. This system reduced manual level design time by 80% while increasing replayability significantly.</p>
-          <div style="margin-top: 1rem;">
-            <p class="project-role">My Role: Gameplay Programmer, Systems Engineer</p>
-            <ul class="project-features">
-              <li>Modular procedural map generation</li>
-              <li>Data-driven mutant abilities</li>
-              <li>Fast-paced robust combat systems</li>
-            </ul>
-          </div>
-          <div class="tags">
-            <span class="tag">Unity</span><span class="tag">Procedural Generation</span><span class="tag">Systems Engineering</span>
-          </div>
-          <div style="margin-top: 1rem;">
-            <a class="link-underline" href="https://youtu.be/x1GXpLPoXmI?si=Aqc1HlMLQlGgCX6_" target="_blank" rel="noopener noreferrer">Watch Trailer →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ FEATURED: DIG ═══════════ -->
-    <section id="dig" class="reveal">
-      <p class="eyebrow">02 — Multiplayer Prototype</p>
-      <h2>DIG</h2>
-      <div class="feature-grid">
-        <div class="media">
-          <div class="project-media">
-            <img src="images/DIG.png" alt="DIG Multiplayer Mining Game Screenshot" />
-          </div>
-        </div>
-        <div class="text">
-          <p>DIG is a multiplayer mining game for up to 4 players, featuring procedurally generated levels using voxel marching cubes technology.</p>
-          <p style="margin-top: 0.8rem;"><strong>Problem Solved &amp; Metrics:</strong> Implemented a performant marching cubes algorithm for real-time terrain destruction and generation. Maintained a solid 60 FPS across network sessions while ensuring perfect synchronization of modified voxel data for up to 4 concurrent players.</p>
-          <div style="margin-top: 1rem;">
-            <p class="project-role">My Role: Programmer, Multiplayer Systems</p>
-            <ul class="project-features">
-              <li>Voxel procedural generation (Marching Cubes)</li>
-              <li>Multiplayer networking code</li>
-              <li>Synchronized terrain destruction</li>
-            </ul>
-          </div>
-          <div class="tags">
-            <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Multiplayer</span>
-          </div>
-          <div style="margin-top: 1rem;">
-            <span class="project-role">Project in prototype phase</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ OTHER PROJECTS (tabs) ═══════════ -->
-    <section class="reveal">
-      <p class="eyebrow">03 — Other Projects</p>
-      <h2>More games</h2>
-      <div style="display: flex; gap: 0.8rem; margin-bottom: 2rem;">
-        <button id="tab-itchio" class="tab-btn active" type="button">Itch.io</button>
-        <button id="tab-playstore" class="tab-btn" type="button">Playstore</button>
-      </div>
-
-      <!-- Itch.io (dinámico desde games.json) -->
-      <div id="section-itchio">
-        <h3 style="margin-bottom: 1.2rem;">Published Games on Itch.io</h3>
-        <div id="itch-games-container" class="grid-3">
-          <div class="loading"><div class="animate-spin" style="width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;margin:0 auto 0.6rem;"></div>Loading games from itch.io...</div>
-        </div>
-      </div>
-
-      <!-- Playstore -->
-      <div id="section-playstore" style="display:none;">
-        <h3 style="margin-bottom: 1.2rem;">Published Games on Playstore</h3>
-        <div class="grid-3">
-          <a class="game-card" href="https://play.google.com/store/apps/details?id=com.GrimoireStudios.Pacomixtle&hl=es_MX" target="_blank" rel="noopener noreferrer">
-            <div class="thumb">
-              <img src="images/Pacomixtle.png" alt="Pacomixtle" />
-            </div>
-            <div class="card-body">
-              <h3 class="line-clamp-1">Pacomixtle</h3>
-              <p class="line-clamp-3">Pacomixtle is a charming mobile game available on Google Play. Help Pacomixtle, a mystical feline, on his adventure through colorful worlds, overcoming obstacles and collecting treasures. Designed for all ages, it features intuitive controls and delightful visuals.</p>
-              <div class="tags">
-                <span class="tag">Unity</span><span class="tag">Mobile</span><span class="tag">2D Art</span><span class="tag">Game Design</span>
+        document.getElementById('sp-content').innerHTML = featured.map((slot) => `
+          <article class="sp-window" id="${slot.id}">
+            <header class="koi-window-bar">
+              <div class="koi-dots"><span class="koi-dot dot-close"></span><span class="koi-dot dot-amber"></span><span class="koi-dot dot-green"></span></div>
+              <div class="koi-bar-meta"><span class="koi-slot-badge" style="background:${slot.color}">${slot.code}</span><span class="koi-bar-title">${t(slot.title)}</span></div>
+              <a href="index.html#${slot.code}" class="koi-nav-btn" style="text-decoration:none">Open in Machine ↗</a>
+            </header>
+            <div class="koi-accent-line"></div>
+            <div class="sp-window-body">
+              <div class="detail-hero">
+                <div class="detail-media">${slot.video ? `<video autoplay muted loop playsinline poster="${slot.thumb}"><source src="${slot.video}" type="video/mp4" /></video>` : `<img src="${slot.thumb}" alt="${t(slot.title)}" />`}</div>
+                <div class="detail-copy">
+                  <p class="mono-label">${slot.code} // ${t(slot.short)}</p>
+                  <h2>${t(slot.title)}</h2>
+                  <p>${t(slot.tagline)}</p>
+                  ${slot.metric ? `<div class="detail-metric">▸ ${t(slot.metric)}</div>` : ''}
+                  <div class="detail-tags">${(slot.tags || []).map((tg) => `<span class="d-tag">${tg}</span>`).join('')}</div>
+                  ${slot.cta ? `<div class="editorial-actions" style="margin-top:1rem"><a class="btn-koi btn-koi-primary" href="${slot.cta.url}" target="_blank" rel="noopener noreferrer">${t(slot.cta.label)}</a></div>` : ''}
+                </div>
               </div>
-              <span class="go">View on Google Play →</span>
+              <div class="detail-card">
+                <p class="mono-label" style="margin-bottom:0.3rem">${lang === 'es' ? 'ROL Y PROBLEMA RESUELTO' : 'ROLE & ENGINEERING IMPACT'}</p>
+                <h3>${t(slot.role)}</h3>
+                <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;margin-bottom:0.8rem">${t(slot.problemSolved)}</p>
+                <ul class="detail-list">${t(slot.features).map((f) => `<li>${f}</li>`).join('')}</ul>
+              </div>
             </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ CTA ═══════════ -->
-    <section class="cta-block reveal">
-      <h2>Interested in Working Together?</h2>
-      <p>I'm always excited to take on new challenges and create innovative gaming experiences. Let's discuss your next project!</p>
-      <a class="btn btn-primary" href="contact.html">Start a conversation</a>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2020-2026 HUGO VALLADOLID · <span class="heart" id="egg-heart" title="♥">♥</span></p>
-  </footer>
-
-<script>
-  document.documentElement.classList.add('js');
-
-  (function initTheme() {
-    var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-    var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
-    var theme = read('theme');
-    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var current = theme || (systemDark ? 'night' : 'day');
-    document.body.classList.toggle('dark-mode', current === 'night');
-
-    var toggles = document.querySelectorAll('#theme-toggle, #mobile-theme-toggle');
-    toggles.forEach(function (btn) {
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        current = current === 'day' ? 'night' : 'day';
-        document.body.classList.toggle('dark-mode', current === 'night');
-        write('theme', current);
-        window.dispatchEvent(new CustomEvent('themechange', { detail: current }));
-      });
-    });
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-      if (!read('theme')) {
-        current = e.matches ? 'night' : 'day';
-        document.body.classList.toggle('dark-mode', current === 'night');
-        window.dispatchEvent(new CustomEvent('themechange', { detail: current }));
+          </article>
+        `).join('') + `
+          <article class="sp-window" id="itch">
+            <header class="koi-window-bar">
+              <div class="koi-dots"><span class="koi-dot dot-close"></span><span class="koi-dot dot-amber"></span><span class="koi-dot dot-green"></span></div>
+              <div class="koi-bar-meta"><span class="koi-slot-badge" style="background:#FF77A8">B1</span><span class="koi-bar-title">Itch.io Games</span></div>
+              <a href="https://tboxfinn.itch.io" target="_blank" rel="noopener noreferrer" class="koi-nav-btn" style="text-decoration:none">tboxfinn.itch.io ↗</a>
+            </header>
+            <div class="koi-accent-line"></div>
+            <div class="sp-window-body">
+              <div class="catalog-grid">
+                ${list.length ? list.map((g) => `<a class="cat-card" href="${g.url}" target="_blank" rel="noopener noreferrer"><div class="cat-thumb">${g.cover_url ? `<img src="${g.cover_url}" alt="${g.title}" loading="lazy" />` : ''}</div><div class="cat-body"><h4>${g.title}</h4><p>${g.short_text || ''}</p><div class="cat-foot"><span>${g.downloads_count ? '⬇ ' + g.downloads_count : 'Free'}</span><span class="cat-price">${D.ui[lang].itchPlay}</span></div></div></a>`).join('') : `<p class="mono-label">${D.ui[lang].itchLoading}</p>`}
+              </div>
+            </div>
+          </article>
+        `;
       }
-    });
-  })();
-</script>
 
-<script src="scripts.js"></script>
-<script type="module" src="tower3d.js"></script>
+      fetch('games.json').then((r) => r.json()).then((d) => { gamesData = d; renderProjects(); }).catch(() => {});
+      document.getElementById('sp-lang').addEventListener('click', () => {
+        lang = lang === 'en' ? 'es' : 'en';
+        localStorage.setItem('tbox_lang', lang);
+        renderProjects();
+      });
+      document.getElementById('sp-theme').addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('tbox_theme', theme);
+        document.documentElement.setAttribute('data-theme', theme);
+      });
+      renderProjects();
+    })();
+  </script>
 </body>
 </html>

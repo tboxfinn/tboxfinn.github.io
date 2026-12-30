@@ -1,252 +1,376 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HUGO VALLADOLID — Gameplay & Tools Engineer</title>
-<link rel="icon" type="image/png" href="images/LogoPNG.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hugo Valladolid — Gameplay &amp; Tools Engineer</title>
+  <meta name="description" content="Interactive Japanese Vending Machine Portfolio of Hugo Valladolid (TBOXFINN) — Gameplay, Unity Tools & QA Automation Engineer." />
+  <link rel="icon" type="image/png" href="images/LogoPNG.png" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 
-<!-- importmap: three.js y sus loaders comparten instancia desde el CDN -->
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js" } }
-</script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js" } }
+  </script>
+
+  <!-- Prevent theme/lang flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tbox_theme') || 'dark';
+        var l = localStorage.getItem('tbox_lang') || 'en';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('lang', l);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
-  <!-- Capa 0: fallback sin WebGL -->
-  <div id="scene-fallback" aria-hidden="true"><div class="silhouette"></div></div>
+  <!-- ═══════════════════════════════════════════════════════════════════
+       MAIN SPLIT-SCREEN SHELL (Aaron Tran × Atom63 × Koi)
+       ═══════════════════════════════════════════════════════════════════ -->
+  <div class="app-shell" id="app-shell">
 
-  <!-- Capa 1: escena 3D (fondo, nunca captura clicks) -->
-  <canvas id="scene" aria-hidden="true"></canvas>
+    <!-- ─────────────── LEFT COLUMN: Editorial Overview & Direct Access ─────────────── -->
+    <aside class="editorial-panel" aria-label="Portfolio overview">
+      <header class="editorial-topbar">
+        <a href="#top" class="brand-chip" id="brand-chip" title="TBOXFINN">
+          <img src="images/LogoPNG.png" alt="Tboxfinn pixel box logo" class="brand-pixel" />
+          <span class="brand-name">TBOXFINN</span>
+          <span class="brand-jp">自販機</span>
+        </a>
 
-  <!-- Capa 2: velón global (la página "es" el fondo) -->
-  <div id="page-veil" aria-hidden="true"></div>
+        <div class="topbar-controls">
+          <button type="button" class="pill-toggle" id="lang-toggle" aria-label="Switch language">
+            <span class="lang-opt" data-lang-opt="en">EN</span>
+            <span class="pill-sep">/</span>
+            <span class="lang-opt" data-lang-opt="es">ES</span>
+          </button>
 
-  <!-- Capa 4: nav + HUD -->
-  <nav>
-    <a class="nav-brand" href="index.html" id="egg-logo" title="Tboxfinn">
-      <img src="images/LogoPNG.png" alt="Tboxfinn logo" />
-      TBOXFINN
-    </a>
-    <div class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="assets.html">Assets</a>
-      <a href="contact.html">Contact</a>
-      <button id="theme-toggle" aria-label="Toggle dark mode">
-        <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-        </svg>
-        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-        </svg>
-      </button>
-      <button class="hamburger" id="mobile-menu-button" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+          <button type="button" class="icon-toggle" id="theme-toggle" aria-label="Toggle dark or light mode">
+            <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
 
-  <!-- Menú móvil -->
-  <div class="mobile-menu fixed top-0 right-0 h-full w-64 z-50 border-l" style="background: var(--nav-bg); backdrop-filter: blur(10px); border-color: var(--border);" id="mobile-menu">
-    <div class="pt-24 px-6 h-full">
-      <div class="flex flex-col space-y-5">
-        <a href="index.html" class="active text-lg">Home</a>
-        <a href="about.html" class="text-lg">About</a>
-        <a href="projects.html" class="text-lg">Projects</a>
-        <a href="assets.html" class="text-lg">Assets</a>
-        <a href="contact.html" class="text-lg">Contact</a>
+      <div class="editorial-body">
+        <div class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="ui-availability">Open to projects &amp; roles</span>
+          <span class="status-loc">· SLP, MX</span>
+        </div>
+
+        <h1 class="hero-name" id="bounce-name" aria-label="Hugo Valladolid">Hugo Valladolid</h1>
+        <p class="hero-role" id="ui-role-headline">Gameplay &amp; Tools Engineer.</p>
+        <p class="hero-sub" id="ui-role-subline">Building Unity systems, editor tools &amp; rock-solid games since 2020.</p>
+
+        <!-- Clean Scannable CV Rows (Aaron Tran inspired) -->
+        <div class="bio-table" id="bio-table">
+          <!-- Populated dynamically by app.js for live EN/ES switching -->
+        </div>
+
+        <!-- Direct-Access Quick Pick (never forces using the keypad!) -->
+        <div class="quick-pick-block">
+          <div class="quick-pick-head">
+            <span class="mono-label" id="ui-quick-label">Quick Pick</span>
+            <span class="quick-hint" id="ui-quick-hint">Click any item directly, or punch a code on the machine →</span>
+          </div>
+          <div class="quick-pills" id="quick-pills">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Primary Action Row -->
+        <div class="editorial-actions">
+          <button type="button" class="btn-koi btn-koi-primary" id="btn-open-showcase-left">
+            <span id="ui-view-grid">Open Showcase</span>
+            <span class="btn-arrow">↗</span>
+          </button>
+          <a class="btn-koi btn-koi-ghost" href="HugoValladolid_Programmer_CV.pdf" download>
+            <span id="ui-download-cv">Download CV</span>
+            <span class="btn-arrow">↓</span>
+          </a>
+        </div>
       </div>
+
+      <footer class="editorial-footer">
+        <span>© 2020–2026 HUGO VALLADOLID</span>
+        <span class="footer-sep">·</span>
+        <button type="button" class="footer-secret" id="btn-discoveries-chip" title="Discoveries">
+          <span class="heart-dot">♥</span>
+          <span id="discoveries-count">0/5</span>
+        </button>
+      </footer>
+    </aside>
+
+    <!-- ─────────────── RIGHT STAGE: Architectural Tile Room + 3D Mascot + Jihanki Machine ─────────────── -->
+    <main class="stage-panel" id="stage-panel" aria-label="Interactive Japanese Vending Machine">
+      <!-- Dynamic Atom63 Ambient Mood Halo -->
+      <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
+      <!-- Koi delicate corner pattern (subtle in Light & Dark) -->
+      <div class="stage-grid-bg" aria-hidden="true"></div>
+      <div class="stage-floor" aria-hidden="true"></div>
+
+      <!-- Stage Centerpiece: 3D Tboxfinn Mascot + Japanese Vending Machine -->
+      <div class="machine-cluster" id="machine-cluster">
+
+        <!-- Resting Home Anchor for 3D Tboxfinn Mascot (actual 3D stage floats viewport-wide!) -->
+        <div class="mascot-home" id="mascot-home" aria-hidden="true"></div>
+
+        <!-- 3D Extruded Japanese Vending Machine (自販機) -->
+        <div class="jihanki-3d-wrap" id="jihanki-3d-wrap">
+          <div class="jihanki-floor-shadow" aria-hidden="true"></div>
+          <section class="jihanki" id="jihanki" aria-label="Interactive portfolio vending machine">
+            <!-- 3D Cabinet Depth Faces (Top Roof + Right Side Panel with Vents) -->
+            <div class="jihanki-top-face" id="jihanki-top-face" aria-hidden="true">
+              <div class="top-roof-vent"></div>
+              <span class="top-roof-label">TBOX-01</span>
+            </div>
+            <div class="jihanki-side-face" aria-hidden="true">
+              <div class="side-stripe"></div>
+              <div class="side-vents">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="side-rivet r1"></span>
+              <span class="side-rivet r2"></span>
+            </div>
+
+            <!-- Hardware Top Rim & Smoked Acrylic Industrial Strip (Atom63 touch) -->
+          <div class="jihanki-crown">
+            <span class="crown-serial" id="ui-machine-serial">TBOX-01 · 自販機</span>
+            <div class="crown-leds" aria-hidden="true">
+              <span class="c-led is-on"></span>
+              <span class="c-led is-amber"></span>
+              <span class="c-led"></span>
+            </div>
+          </div>
+
+          <!-- Top LED Dot-Matrix Marquee Display -->
+          <div class="led-bezel">
+            <div class="led-screen" id="led-screen" aria-live="polite">
+              <span class="led-text" id="led-text">TBOXFINN</span>
+            </div>
+            <span class="led-clock" id="led-clock">16:50</span>
+          </div>
+
+          <!-- Main Body: Glass Showcase (Left) + Tactile Hardware Control Panel (Right) -->
+          <div class="jihanki-body">
+
+            <!-- Glass Showcase Window with 3×3 Clickable Product Cartridges -->
+            <div class="showcase-frame">
+              <div class="showcase-glass-glare" aria-hidden="true"></div>
+              <div class="showcase-shelves" id="showcase-shelves" role="list">
+                <!-- 9 clickable product cartridges rendered by app.js -->
+              </div>
+              <!-- Subtle Koi gradient mood strip along bottom of glass -->
+              <div class="showcase-mood-bar" id="showcase-mood-bar" aria-hidden="true"></div>
+            </div>
+
+            <!-- Right Hardware Control Module (Keypad + OPEN + Coin/?) -->
+            <div class="control-column">
+              <!-- Mini Digital Slot Readout (Atom63 smoked acrylic window) -->
+              <div class="code-readout">
+                <span class="readout-dot" id="readout-dot"></span>
+                <span class="readout-val" id="readout-val">--</span>
+              </div>
+
+              <!-- 3×3 Tactile Keypad -->
+              <div class="keypad" id="keypad" role="group" aria-label="Vending machine keypad">
+                <!-- A1–C3 buttons rendered by app.js -->
+              </div>
+
+              <!-- Big Tactile OPEN / BACK Button -->
+              <button type="button" class="btn-machine-open" id="btn-machine-open">
+                <span id="ui-btn-open">OPEN</span>
+              </button>
+
+              <!-- Coin Slot & ? Surprise Button -->
+              <div class="coin-module">
+                <div class="coin-slot" title="Insert virtual coin" id="coin-slot" role="button" tabindex="0" aria-label="Insert virtual coin">
+                  <span class="coin-slit"></span>
+                </div>
+                <button type="button" class="btn-mystery-coin" id="btn-surprise" title="Surprise me! (?)" aria-label="Pick random slot">?</button>
+              </div>
+
+              <!-- Industrial Spec Plate -->
+              <div class="spec-plate">
+                <span class="screw" aria-hidden="true"></span>
+                <span class="spec-plate-txt" id="ui-made-in">MADE IN SLP, MX</span>
+                <span class="screw" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Dispenser Flap: SOCIALS -->
+          <div class="dispenser-bay">
+            <button type="button" class="socials-flap" id="btn-socials-flap" aria-expanded="false" aria-controls="socials-tray">
+              <span class="flap-push" id="ui-btn-push">PUSH</span>
+              <span class="flap-title" id="ui-btn-socials">SOCIALS</span>
+              <span class="flap-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Vending Machine Feet -->
+          <div class="jihanki-feet" aria-hidden="true">
+            <span></span><span></span>
+          </div>
+          </section>
+        </div>
+
+        <!-- Pop-out Social Cards Overlay (dispensed from SOCIALS flap — Aaron Tran style!) -->
+        <div class="socials-tray" id="socials-tray" aria-hidden="true">
+          <div class="socials-tray-inner">
+            <div class="socials-cards" id="socials-cards">
+              <!-- Populated dynamically by app.js -->
+            </div>
+            <button type="button" class="socials-close" id="btn-socials-close" aria-label="Close socials">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─────────────── EXPANDED SHOWCASE WALL (Aaron Tran OPEN → BACK view) ─────────────── -->
+      <section class="showcase-wall" id="showcase-wall" aria-hidden="true" aria-label="All portfolio slots">
+        <div class="wall-main">
+          <header class="wall-header">
+            <div>
+              <p class="mono-label">TBOX-01 // CATALOG</p>
+              <h2 id="ui-showcase-title">All Machine Slots</h2>
+              <p class="wall-sub" id="ui-showcase-sub">Click any cartridge to inspect it in full detail, or press BACK to return to the machine.</p>
+            </div>
+          </header>
+          <div class="wall-grid" id="wall-grid">
+            <!-- 9 rich preview cards rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Persistent Right Machine Control Strip (Aaron Tran signature!) -->
+        <aside class="wall-rail" aria-label="Quick machine controls">
+          <div class="keypad keypad-rail" id="keypad-rail"></div>
+          <button type="button" class="btn-machine-open is-back" id="btn-wall-back">
+            <span id="ui-btn-back">BACK</span>
+          </button>
+          <button type="button" class="btn-mystery-coin btn-mystery-rail" id="btn-wall-surprise" aria-label="Random slot">?</button>
+        </aside>
+      </section>
+
+      <!-- ─────────────── FLOATING BOTTOM CONTROLLER DOCK (Atom63 signature!) ─────────────── -->
+      <nav class="atom-dock" aria-label="Machine quick controls">
+        <button type="button" class="dock-btn" id="dock-prev" title="Previous slot" aria-label="Previous slot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <button type="button" class="dock-active-pill" id="dock-current" title="Open active slot">
+          <span class="dock-code" id="dock-code">A1</span>
+          <span class="dock-title" id="dock-title">Mutant Wastelands</span>
+        </button>
+
+        <button type="button" class="dock-btn" id="dock-next" title="Next slot" aria-label="Next slot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <span class="dock-divider" aria-hidden="true"></span>
+
+        <button type="button" class="dock-btn" id="dock-grid" title="Toggle showcase wall" aria-label="Toggle showcase wall">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </button>
+
+        <button type="button" class="dock-btn" id="dock-specs" title="About & Specs (B3)" aria-label="About & Specs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4M12 8h.01"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="dock-btn is-sfx-on" id="dock-sfx" title="Toggle sound effects" aria-label="Toggle sound effects">
+          <svg class="ic-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="ic-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       KOI-STYLE FLOATING DETAIL WINDOW (Opens for any slot A1–C3)
+       ═══════════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="slot-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <article class="koi-window" id="koi-window">
+      <!-- Warm Koi macOS-style Gradient Top Bar -->
+      <header class="koi-window-bar" id="koi-window-bar">
+        <div class="koi-dots">
+          <button type="button" class="koi-dot dot-close" id="modal-close-dot" aria-label="Close"></button>
+          <span class="koi-dot dot-amber" aria-hidden="true"></span>
+          <span class="koi-dot dot-green" aria-hidden="true"></span>
+        </div>
+        <div class="koi-bar-meta">
+          <span class="koi-slot-badge" id="modal-code-badge">A1</span>
+          <span class="koi-bar-title" id="modal-bar-title">Mutant Wastelands</span>
+        </div>
+        <div class="koi-bar-nav">
+          <button type="button" class="koi-nav-btn" id="modal-prev">‹ <span id="ui-modal-prev">Prev</span></button>
+          <button type="button" class="koi-nav-btn" id="modal-next"><span id="ui-modal-next">Next</span> ›</button>
+          <button type="button" class="koi-nav-btn koi-close-btn" id="modal-close" aria-label="Close">✕</button>
+        </div>
+      </header>
+
+      <!-- Warm Koi Accent Progress Line -->
+      <div class="koi-accent-line" id="koi-accent-line"></div>
+
+      <!-- Scrollable Rich Body -->
+      <div class="koi-window-body" id="modal-body">
+        <!-- Rendered dynamically per slot by app.js -->
+      </div>
+    </article>
+  </div>
+
+  <!-- Viewport-wide Draggable 3D Tboxfinn Character Companion (models/tboxfinn.glb) -->
+  <div class="mascot-stage" id="mascot-stage" aria-label="Tboxfinn 3D Mascot">
+    <div class="mascot-bubble" id="mascot-bubble" aria-live="polite"></div>
+    <div class="mascot-zzz" id="mascot-zzz" aria-hidden="true">
+      <span>Z</span><span>z</span><span>z</span>
+    </div>
+    <canvas id="mascot-canvas" aria-hidden="true"></canvas>
+    <div class="mascot-fallback" id="mascot-fallback" aria-hidden="true">
+      <img src="images/LogoPNG.png" alt="Tboxfinn mascot" />
+    </div>
+    <div class="mascot-shadow" id="mascot-shadow" aria-hidden="true"></div>
+    <div class="mascot-hitbox" id="mascot-hitbox" role="button" tabindex="0" aria-label="Drag or click Tboxfinn 3D Mascot"></div>
+    <div class="mascot-controls" id="mascot-controls">
+      <span class="mascot-tag">TBOXFINN</span>
+      <button type="button" class="mascot-chip" id="mascot-btn-dodge" title="Toggle playful mouse dodge" aria-pressed="true">🏃</button>
+      <button type="button" class="mascot-chip mascot-home-btn" id="mascot-btn-home" title="Return beside machine">↩</button>
     </div>
   </div>
-  <div class="mobile-menu-overlay fixed inset-0 z-40 hidden" id="mobile-menu-overlay" style="background-color: rgba(0,0,0,0.5);"></div>
 
-  <div id="hud" aria-hidden="true">
-    <div class="row"><span class="label">Visible</span><span class="val" id="hud-build">100%</span></div>
-    <div class="row"><span class="label">Discoveries</span><span class="val" id="hud-disc">0/5</span></div>
-  </div>
-  <div id="toasts" aria-hidden="true"></div>
+  <!-- Toast notifications -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
-  <!-- Capa 3: contenido -->
-  <main id="top">
-
-    <!-- ═══════════ HERO ═══════════ -->
-    <section class="hero">
-      <p class="eyebrow reveal">Gameplay &amp; Tools Engineer</p>
-      <h1 id="hero-name" aria-label="Hugo Valladolid">
-        <span class="line">HUGO</span>
-        <span class="line">VALLADOLID</span>
-      </h1>
-      <p class="hero-tagline reveal reveal-delay-1">Building solid Unity systems and interactive experiences since 2020.</p>
-      <div class="hero-ctas reveal reveal-delay-2">
-        <a class="btn btn-primary" href="#contact">Let's talk →</a>
-        <a class="btn btn-ghost" href="HugoValladolid_Programmer_CV.pdf" download>Download CV</a>
-      </div>
-      <div class="scroll-hint">↓ scroll to build</div>
-    </section>
-
-    <!-- ═══════════ ABOUT ═══════════ -->
-    <section id="about" class="reveal">
-      <p class="eyebrow">01 — About</p>
-      <h2>My name is Hugo Valladolid.</h2>
-      <img class="about-photo" src="images/MyPicture.jpg" alt="Hugo Valladolid portrait" />
-      <p>Specialized in game mechanics and systems. Since 2020, I have worked on different video games and tools in both Unreal Engine and Unity, some of them launched on platforms like Steam and consoles.</p>
-      <p>My focus is on creating engaging experiences that not only entertain but also challenge players to think differently about how they interact with digital worlds.</p>
-      <ul class="facts">
-        <li><span>Years of experience</span><span>5+</span></li>
-        <li><span>Projects completed</span><span>10+</span></li>
-        <li><span>Main engines</span><span>Unity / Unreal</span></li>
-        <li><span>Specialty</span><span>Gameplay &amp; Tools</span></li>
-      </ul>
-    </section>
-
-    <!-- ═══════════ BELIEFS ═══════════ -->
-    <section id="beliefs" class="reveal">
-      <p class="eyebrow">02 — What I stand for</p>
-      <h2>3 things I strongly believe in</h2>
-      <ul class="beliefs">
-        <li class="egg-belief">Games are systems — if the systems are solid, the fun follows.</li>
-        <li class="egg-belief">Tools are the force multiplier: a great team is only as fast as its pipeline.</li>
-        <li class="egg-belief">Care is not optional. It's the difference between shipped and loved.</li>
-      </ul>
-    </section>
-
-    <!-- ═══════════ SKILLS ═══════════ -->
-    <section id="skills" class="reveal">
-      <p class="eyebrow">03 — Skills</p>
-      <h2>What I bring to the table</h2>
-      <div class="skills-grid">
-        <div>
-          <h3>Game Design</h3>
-          <ul>
-            <li>Mechanics and gameplay design</li>
-            <li>Level design and dialogue systems</li>
-            <li>Menu design and implementation</li>
-            <li>Game balance &amp; progression</li>
-            <li>UX/UI Design</li>
-            <li>Combat systems</li>
-            <li>Rapid prototyping</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Technical Tools</h3>
-          <ul>
-            <li>Unity 3D / Unreal Engine 4 &amp; 5</li>
-            <li>C# / Blueprints</li>
-            <li>Git / Perforce</li>
-            <li>Figma / Adobe Creative Suite</li>
-            <li>Detailed technical documentation</li>
-            <li>Agile methodologies</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ PROJECTS ═══════════ -->
-    <section id="work" class="reveal">
-      <p class="eyebrow">04 — Selected work</p>
-      <h2>Check out my portfolio</h2>
-
-      <a class="project" href="projects.html#mutant-wastelands">
-        <div class="project-media">
-          <video autoplay muted loop playsinline>
-            <source src="videos/VideoPoryecto2.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="project-body">
-          <h3>Mutant Wastelands <span class="arrow">→</span></h3>
-          <p>A post-apocalyptic action roguelite with procedural maps, unique mutant abilities, and challenging combat.</p>
-          <div class="tags">
-            <span class="tag">Unity</span><span class="tag">Procedural Generation</span><span class="tag">Systems Engineering</span>
-          </div>
-          <div class="metric">▸ -80% manual level design time</div>
-        </div>
-      </a>
-
-      <a class="project" href="projects.html#dig">
-        <div class="project-media">
-          <img src="images/DIG.png" alt="DIG Multiplayer Mining Game screenshot" />
-        </div>
-        <div class="project-body">
-          <h3>DIG <span class="arrow">→</span></h3>
-          <p>Multiplayer mining game for up to 4 players featuring procedurally generated levels and networking.</p>
-          <div class="tags">
-            <span class="tag">Unity</span><span class="tag">Multiplayer</span><span class="tag">Marching Cubes</span>
-          </div>
-          <div class="metric">▸ 60 FPS with voxel terrain destruction</div>
-        </div>
-      </a>
-    </section>
-
-    <!-- ═══════════ ASSETS (dinámico desde assets-data.js) ═══════════ -->
-    <section id="assets" class="reveal">
-      <p class="eyebrow">05 — Unity Assets</p>
-      <h2>Tools for the community</h2>
-      <div id="featured-assets-container" class="grid-3"><!-- renderizado por scripts.js --></div>
-      <div class="cta-block">
-        <a class="btn btn-ghost" href="assets.html">View all my Assets →</a>
-      </div>
-    </section>
-
-    <!-- ═══════════ CONTACT ═══════════ -->
-    <section id="contact" class="reveal">
-      <p class="eyebrow">06 — Contact</p>
-      <h2>Let's build something together.</h2>
-      <p>I'm always open to new projects and collaborations. If you have an interesting idea, I'd love to hear it!</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 1.4rem;">
-        <a href="https://github.com/tboxfinn" target="_blank" rel="noopener noreferrer" class="link-underline" style="font-family:'IBM Plex Mono',monospace;font-size:0.85rem;">GitHub</a>
-        <a href="https://www.linkedin.com/in/hugodanielvd" target="_blank" rel="noopener noreferrer" class="link-underline" style="font-family:'IBM Plex Mono',monospace;font-size:0.85rem;">LinkedIn</a>
-        <a href="https://www.youtube.com/@tboxfinn" target="_blank" rel="noopener noreferrer" class="link-underline" style="font-family:'IBM Plex Mono',monospace;font-size:0.85rem;">YouTube</a>
-        <a href="https://tboxfinn.itch.io" target="_blank" rel="noopener noreferrer" class="link-underline" style="font-family:'IBM Plex Mono',monospace;font-size:0.85rem;">Itch.io</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2020-2026 HUGO VALLADOLID · <span class="heart" id="egg-heart" title="♥">♥</span></p>
-  </footer>
-
-<!-- Script 1 (NO module): marca JS activo + tema día/noche. Siempre corre. -->
-<script>
-  document.documentElement.classList.add('js');
-
-  (function initTheme() {
-    var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-    var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
-    var theme = read('theme');
-    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var current = theme || (systemDark ? 'night' : 'day');
-    document.body.classList.toggle('dark-mode', current === 'night');
-
-    var toggles = document.querySelectorAll('#theme-toggle, #mobile-theme-toggle');
-    toggles.forEach(function (btn) {
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        current = current === 'day' ? 'night' : 'day';
-        document.body.classList.toggle('dark-mode', current === 'night');
-        write('theme', current);
-        window.dispatchEvent(new CustomEvent('themechange', { detail: current }));
-      });
-    });
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-      if (!read('theme')) {
-        current = e.matches ? 'night' : 'day';
-        document.body.classList.toggle('dark-mode', current === 'night');
-        window.dispatchEvent(new CustomEvent('themechange', { detail: current }));
-      }
-    });
-  })();
-</script>
-
-<!-- Datos y lógica de página + escena 3D compartida -->
-<script src="assets-data.js"></script>
-<script src="scripts.js"></script>
-<script type="module" src="tower3d.js"></script>
+  <!-- Data & Application Scripts -->
+  <script src="assets-data.js"></script>
+  <script src="portfolio-data.js"></script>
+  <script type="module" src="mascot3d.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

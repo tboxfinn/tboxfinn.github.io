@@ -1,229 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>About | Hugo Valladolid</title>
-<link rel="icon" type="image/png" href="images/LogoPNG.png" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js" } }
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Specs | Hugo Valladolid</title>
+  <link rel="icon" type="image/png" href="images/LogoPNG.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="subpage.css" />
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('tbox_theme') || 'dark');
+        document.documentElement.setAttribute('lang', localStorage.getItem('tbox_lang') || 'en');
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body>
-
-  <div id="scene-fallback" aria-hidden="true"><div class="silhouette"></div></div>
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div id="page-veil" aria-hidden="true"></div>
-
-  <nav>
-    <a class="nav-brand" href="index.html" id="egg-logo" title="Tboxfinn">
-      <img src="images/LogoPNG.png" alt="Tboxfinn logo" />
-      TBOXFINN
+<body class="sp-page">
+  <nav class="sp-nav">
+    <a href="index.html" class="brand-chip">
+      <img src="images/LogoPNG.png" alt="Tboxfinn logo" class="brand-pixel" />
+      <span class="brand-name">TBOXFINN</span>
+      <span class="brand-jp">自販機</span>
     </a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="about.html" class="active">About</a>
+    <div class="sp-links">
+      <a href="index.html">Machine</a>
+      <a href="about.html" class="is-active">About</a>
       <a href="projects.html">Projects</a>
       <a href="assets.html">Assets</a>
       <a href="contact.html">Contact</a>
-      <button id="theme-toggle" aria-label="Toggle dark mode">
-        <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-        </svg>
-        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-        </svg>
-      </button>
-      <button class="hamburger" id="mobile-menu-button" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
+    </div>
+    <div class="topbar-controls">
+      <button type="button" class="pill-toggle" id="sp-lang"><span class="lang-opt" data-lang-opt="en">EN</span><span class="pill-sep">/</span><span class="lang-opt" data-lang-opt="es">ES</span></button>
+      <button type="button" class="icon-toggle" id="sp-theme" aria-label="Toggle theme">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </nav>
 
-  <div class="mobile-menu fixed top-0 right-0 h-full w-64 z-50 border-l" style="background: var(--nav-bg); backdrop-filter: blur(10px); border-color: var(--border);" id="mobile-menu">
-    <div class="pt-24 px-6 h-full">
-      <div class="flex flex-col space-y-5">
-        <a href="index.html" class="text-lg">Home</a>
-        <a href="about.html" class="active text-lg">About</a>
-        <a href="projects.html" class="text-lg">Projects</a>
-        <a href="assets.html" class="text-lg">Assets</a>
-        <a href="contact.html" class="text-lg">Contact</a>
-      </div>
-    </div>
-  </div>
-  <div class="mobile-menu-overlay fixed inset-0 z-40 hidden" id="mobile-menu-overlay" style="background-color: rgba(0,0,0,0.5);"></div>
-
-  <div id="hud" aria-hidden="true">
-    <div class="row"><span class="label">Visible</span><span class="val" id="hud-build">100%</span></div>
-    <div class="row"><span class="label">Discoveries</span><span class="val" id="hud-disc">0/3</span></div>
-  </div>
-  <div id="toasts" aria-hidden="true"></div>
-
-  <main>
-
-    <!-- ═══════════ HEADER ═══════════ -->
-    <section class="page-header">
-      <p class="eyebrow reveal">About</p>
-      <h2 class="reveal" style="font-size: clamp(2.4rem, 6vw, 3.6rem);">HUGO VALLADOLID</h2>
-      <p class="reveal reveal-delay-1" style="max-width: 40ch;">A gameplay &amp; tools engineer building systems that make games feel great to play — and easier to build.</p>
-    </section>
-
-    <!-- ═══════════ BIOGRAFÍA ═══════════ -->
-    <section class="reveal">
-      <p class="eyebrow">01 — My Journey</p>
-      <h2>Hi! I'm Hugo Valladolid.</h2>
-      <img class="about-photo" src="images/AboutPicture.png" alt="Hugo Valladolid" />
-      <p>A passionate gameplay &amp; tools engineer with over 5 years of experience creating interactive experiences that connect with players on a deeper level.</p>
-      <p>My journey began in 2020 when I first discovered the magic of game development. Since then, I've specialized in game mechanics design, systems architecture, and creating engaging gameplay experiences using both Unity and Unreal Engine.</p>
-      <p>What drives me is the intersection of technology and storytelling — how we can use code, art, and design to create worlds that players genuinely care about. I believe great games aren't just about impressive graphics or complex mechanics, but about creating meaningful experiences that stay with players long after they've put down the controller.</p>
-    </section>
-
-    <!-- ═══════════ APPROACH + FACTS ═══════════ -->
-    <section class="reveal">
-      <p class="eyebrow">02 — My Approach</p>
-      <h2>How I work</h2>
-      <ul class="project-features">
-        <li><strong>Player-First Design:</strong> Every decision starts with "how does this serve the player?"</li>
-        <li><strong>Iterative Development:</strong> Rapid prototyping and continuous refinement</li>
-        <li><strong>Collaborative Spirit:</strong> Great games are made by great teams</li>
-        <li><strong>Technical Excellence:</strong> Clean, maintainable code that scales</li>
-      </ul>
-      <ul class="facts" style="margin-top: 2rem;">
-        <li><span>Location</span><span>San Luis Potosí, México</span></li>
-        <li><span>Experience</span><span>5+ years</span></li>
-        <li><span>Focus</span><span>Game Design &amp; Development</span></li>
-        <li><span>Education</span><span>Bachelor's in Game Design &amp; Development</span></li>
-        <li><span>Languages</span><span>Spanish (Native) · English (Advanced)</span></li>
-        <li><span>Specialty</span><span>Unity Asset Development</span></li>
-      </ul>
-    </section>
-
-    <!-- ═══════════ TIMELINE ═══════════ -->
-    <section class="reveal">
-      <p class="eyebrow">03 — Experience &amp; Education</p>
-      <h2>Timeline</h2>
-      <ul class="timeline">
-        <li class="timeline-item">
-          <div>
-            <span class="when">2024 — Present</span>
-            <h3 style="margin-top: 0.4rem;">Freelance Game Developer</h3>
-            <p class="where">Independent</p>
-          </div>
-          <p>Working as an independent game developer focusing on Unity asset development and custom game solutions. Created multiple tools for the Unity Asset Store including procedural map generators, gacha systems, and prop spawning tools that have been downloaded by hundreds of developers worldwide.</p>
-        </li>
-        <li class="timeline-item">
-          <div>
-            <span class="when">2020 — 2024</span>
-            <h3 style="margin-top: 0.4rem;">Game Developer &amp; Designer</h3>
-            <p class="where">Various Projects</p>
-          </div>
-          <p>Developed multiple games and interactive experiences using Unity and Unreal Engine. Specialized in game mechanics design, level design, UI/UX implementation, and systems programming. Successfully launched projects on Steam and other platforms with positive user feedback.</p>
-        </li>
-        <li class="timeline-item">
-          <div>
-            <span class="when">2020 — 2024</span>
-            <h3 style="margin-top: 0.4rem;">Bachelor's Degree in Game Design &amp; Development</h3>
-            <p class="where">Universidad Cuauhtémoc</p>
-          </div>
-          <p>Comprehensive program covering game design principles, programming fundamentals, 3D modeling, animation, and project management. Graduated with strong foundation in both technical and creative aspects of game development.</p>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ═══════════ SKILLS ═══════════ -->
-    <section class="reveal">
-      <p class="eyebrow">04 — Skills &amp; Expertise</p>
-      <h2>What I know</h2>
-      <div class="skills-grid">
-        <div>
-          <h3>Game Design</h3>
-          <ul>
-            <li>Core Mechanics Design</li>
-            <li>Player Psychology</li>
-            <li>Game Balance</li>
-            <li>Progression Systems</li>
-            <li>Monetization Design</li>
-            <li>Live Operations</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Technical</h3>
-          <ul>
-            <li>Unity 3D (Expert)</li>
-            <li>Unreal Engine 4/5</li>
-            <li>C# Programming</li>
-            <li>Blueprint Scripting</li>
-            <li>Git Version Control</li>
-            <li>Agile Development</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Design Tools</h3>
-          <ul>
-            <li>Figma</li>
-            <li>Adobe Creative Suite</li>
-            <li>Miro/Mural</li>
-            <li>Notion</li>
-            <li>Analytics Tools</li>
-            <li>A/B Testing Platforms</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ CTA ═══════════ -->
-    <section class="cta-block reveal">
-      <h2>Let's Create Something Amazing</h2>
-      <p>I'm always excited to discuss new projects and opportunities. Whether you have a game concept, need design consultation, or want to collaborate on something innovative.</p>
-      <div class="hero-ctas" style="justify-content: center;">
-        <a class="btn btn-primary" href="contact.html">Get in touch</a>
-        <a class="btn btn-ghost" href="HugoValladolid_Programmer_CV.pdf" download>Download CV</a>
-      </div>
-    </section>
+  <main class="sp-container">
+    <article class="sp-window">
+      <header class="koi-window-bar">
+        <div class="koi-dots"><span class="koi-dot dot-close"></span><span class="koi-dot dot-amber"></span><span class="koi-dot dot-green"></span></div>
+        <div class="koi-bar-meta"><span class="koi-slot-badge" style="background:#F59E0B">B3</span><span class="koi-bar-title">About &amp; Specs</span></div>
+        <a href="index.html#B3" class="koi-nav-btn" style="text-decoration:none">Open in Machine ↗</a>
+      </header>
+      <div class="koi-accent-line"></div>
+      <div class="sp-window-body" id="sp-content"></div>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2020-2026 HUGO VALLADOLID · <span class="heart" id="egg-heart" title="♥">♥</span></p>
-  </footer>
+  <footer class="sp-footer">© 2020–2026 HUGO VALLADOLID · <a href="index.html" style="color:var(--accent);text-decoration:none">TBOXFINN JIHANKI</a></footer>
 
-<script>
-  document.documentElement.classList.add('js');
+  <script src="portfolio-data.js"></script>
+  <script>
+    (function () {
+      const D = window.PORTFOLIO_DATA;
+      let lang = localStorage.getItem('tbox_lang') || 'en';
+      let theme = localStorage.getItem('tbox_theme') || 'dark';
+      const t = (o) => (typeof o === 'string' ? o : (o?.[lang] ?? o?.en ?? ''));
 
-  (function initTheme() {
-    var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-    var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
-    var theme = read('theme');
-    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var current = theme || (systemDark ? 'night' : 'day');
-    document.body.classList.toggle('dark-mode', current === 'night');
-
-    var toggles = document.querySelectorAll('#theme-toggle, #mobile-theme-toggle');
-    toggles.forEach(function (btn) {
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        current = current === 'day' ? 'night' : 'day';
-        document.body.classList.toggle('dark-mode', current === 'night');
-        write('theme', current);
-        window.dispatchEvent(new CustomEvent('themechange', { detail: current }));
-      });
-    });
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-      if (!read('theme')) {
-        current = e.matches ? 'night' : 'day';
-        document.body.classList.toggle('dark-mode', current === 'night');
-        window.dispatchEvent(new CustomEvent('themechange', { detail: current }));
+      function render() {
+        document.documentElement.setAttribute('lang', lang);
+        const ab = D.about;
+        document.getElementById('sp-content').innerHTML = `
+          <div class="about-top">
+            <img class="about-avatar" src="${ab.photo}" alt="Hugo Valladolid" />
+            <div>
+              <p class="mono-label">B3 // HUGO.SYS</p>
+              <h1 style="font-family:'Fraunces',serif;font-size:clamp(1.8rem,3.4vw,2.5rem);margin:0.2rem 0 0.7rem">Hugo Valladolid</h1>
+              ${ab.bio[lang].map((p) => `<p style="color:var(--muted);line-height:1.65;margin-bottom:0.7rem">${p}</p>`).join('')}
+              <div class="editorial-actions" style="margin-top:0.8rem">
+                <a class="btn-koi btn-koi-primary" href="${D.profile.cvUrl}" download>${D.ui[lang].downloadCv} ↓</a>
+                <a class="btn-koi btn-koi-ghost" href="contact.html">${lang === 'es' ? 'Contacto' : 'Contact'} →</a>
+              </div>
+            </div>
+          </div>
+          <div class="detail-card">
+            <p class="mono-label" style="margin-bottom:0.5rem">01 // ${lang === 'es' ? 'FICHA TÉCNICA' : 'SYSTEM SPECS'}</p>
+            <div class="specs-table">${ab.specs[lang].map(([k, v]) => `<div class="spec-row"><span>${k}</span><span>${v}</span></div>`).join('')}</div>
+          </div>
+          <div class="detail-card">
+            <p class="mono-label" style="margin-bottom:0.65rem">02 // ${lang === 'es' ? 'TRAYECTORIA Y EDUCACIÓN' : 'EXPERIENCE & EDUCATION'}</p>
+            <div class="timeline-list">${ab.timeline.map((i) => `<div class="tl-item"><div><div class="tl-when">${t(i.when)}</div><div class="tl-where">${i.where}</div></div><div><h4>${t(i.title)}</h4><p>${t(i.desc)}</p></div></div>`).join('')}</div>
+          </div>
+          <div class="skills-cols">${D.skills[lang].map((g) => `<div class="skill-card"><div class="skill-card-head"><h3>${g.group}</h3><span class="mono-label">${g.code}</span></div><ul class="detail-list">${g.items.map((it) => `<li>${it}</li>`).join('')}</ul></div>`).join('')}</div>
+        `;
       }
-    });
-  })();
-</script>
-
-<script src="scripts.js"></script>
-<script type="module" src="tower3d.js"></script>
+      document.getElementById('sp-lang').addEventListener('click', () => {
+        lang = lang === 'en' ? 'es' : 'en';
+        localStorage.setItem('tbox_lang', lang);
+        render();
+      });
+      document.getElementById('sp-theme').addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('tbox_theme', theme);
+        document.documentElement.setAttribute('data-theme', theme);
+      });
+      render();
+    })();
+  </script>
 </body>
 </html>

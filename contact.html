@@ -1,218 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Contact | Hugo Valladolid</title>
-<link rel="icon" type="image/png" href="images/LogoPNG.png" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js" } }
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Hugo Valladolid</title>
+  <link rel="icon" type="image/png" href="images/LogoPNG.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="subpage.css" />
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('tbox_theme') || 'dark');
+        document.documentElement.setAttribute('lang', localStorage.getItem('tbox_lang') || 'en');
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body>
-
-  <div id="scene-fallback" aria-hidden="true"><div class="silhouette"></div></div>
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div id="page-veil" aria-hidden="true"></div>
-
-  <nav>
-    <a class="nav-brand" href="index.html" id="egg-logo" title="Tboxfinn">
-      <img src="images/LogoPNG.png" alt="Tboxfinn logo" />
-      TBOXFINN
+<body class="sp-page">
+  <nav class="sp-nav">
+    <a href="index.html" class="brand-chip">
+      <img src="images/LogoPNG.png" alt="Tboxfinn logo" class="brand-pixel" />
+      <span class="brand-name">TBOXFINN</span>
+      <span class="brand-jp">自販機</span>
     </a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+    <div class="sp-links">
+      <a href="index.html">Machine</a>
       <a href="about.html">About</a>
       <a href="projects.html">Projects</a>
       <a href="assets.html">Assets</a>
-      <a href="contact.html" class="active">Contact</a>
-      <button id="theme-toggle" aria-label="Toggle dark mode">
-        <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-        </svg>
-        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-        </svg>
-      </button>
-      <button class="hamburger" id="mobile-menu-button" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
+      <a href="contact.html" class="is-active">Contact</a>
+    </div>
+    <div class="topbar-controls">
+      <button type="button" class="pill-toggle" id="sp-lang"><span class="lang-opt" data-lang-opt="en">EN</span><span class="pill-sep">/</span><span class="lang-opt" data-lang-opt="es">ES</span></button>
+      <button type="button" class="icon-toggle" id="sp-theme" aria-label="Toggle theme">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </nav>
 
-  <div class="mobile-menu fixed top-0 right-0 h-full w-64 z-50 border-l" style="background: var(--nav-bg); backdrop-filter: blur(10px); border-color: var(--border);" id="mobile-menu">
-    <div class="pt-24 px-6 h-full">
-      <div class="flex flex-col space-y-5">
-        <a href="index.html" class="text-lg">Home</a>
-        <a href="about.html" class="text-lg">About</a>
-        <a href="projects.html" class="text-lg">Projects</a>
-        <a href="assets.html" class="text-lg">Assets</a>
-        <a href="contact.html" class="active text-lg">Contact</a>
-      </div>
-    </div>
-  </div>
-  <div class="mobile-menu-overlay fixed inset-0 z-40 hidden" id="mobile-menu-overlay" style="background-color: rgba(0,0,0,0.5);"></div>
-
-  <div id="hud" aria-hidden="true">
-    <div class="row"><span class="label">Visible</span><span class="val" id="hud-build">100%</span></div>
-    <div class="row"><span class="label">Discoveries</span><span class="val" id="hud-disc">0/3</span></div>
-  </div>
-  <div id="toasts" aria-hidden="true"></div>
-
-  <main>
-
-    <!-- ═══════════ HEADER ═══════════ -->
-    <section class="page-header">
-      <p class="eyebrow reveal">Contact</p>
-      <h2 class="reveal" style="font-size: clamp(2.4rem, 6vw, 3.6rem);">LET'S CONNECT</h2>
-      <p class="reveal reveal-delay-1" style="max-width: 44ch;">I'm always excited to discuss new projects, opportunities, or just chat about game design. Whether you have a specific project in mind or want to explore possibilities, let's talk!</p>
-    </section>
-
-    <!-- ═══════════ MÉTODOS DE CONTACTO ═══════════ -->
-    <section class="reveal">
-      <p class="eyebrow">01 — Get in Touch</p>
-      <h2>Ways to reach me</h2>
-      <ul class="contact-list">
-        <li class="contact-item">
-          <h4>Email</h4>
-          <p>Best way to reach me for professional inquiries, project discussions, or collaboration opportunities.</p>
-          <a href="mailto:hugo.valladolidd@hotmail.com">hugo.valladolidd@hotmail.com</a>
-        </li>
-        <li class="contact-item">
-          <h4>LinkedIn</h4>
-          <p>Connect with me professionally and see my latest updates and industry insights.</p>
-          <a href="https://www.linkedin.com/in/hugo-daniel-valladolid-daumas-115357162" target="_blank" rel="noopener noreferrer">linkedin.com/in/hugodanielvd</a>
-        </li>
-        <li class="contact-item">
-          <h4>YouTube</h4>
-          <p>Check out my game development tutorials, project showcases, and behind-the-scenes content.</p>
-          <a href="https://www.youtube.com/@tboxfinn" target="_blank" rel="noopener noreferrer">youtube.com/@tboxfinn</a>
-        </li>
-        <li class="contact-item">
-          <h4>GitHub</h4>
-          <p>Check out my code, contribute to my open-source projects, or see my latest experiments.</p>
-          <a href="https://github.com/tboxfinn" target="_blank" rel="noopener noreferrer">github.com/tboxfinn</a>
-        </li>
-        <li class="contact-item">
-          <h4>Gaming Platforms</h4>
-          <p>Play my games and connect with me on various gaming platforms.</p>
-          <a href="https://tboxfinn.itch.io" target="_blank" rel="noopener noreferrer">itch.io/tboxfinn</a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ═══════════ FORMULARIO ═══════════ -->
-    <section class="reveal">
-      <p class="eyebrow">02 — Send a Message</p>
-      <h2>Tell me about your project</h2>
-      <form id="contact-form" action="https://formspree.io/f/mzeprqve" method="POST" accept-charset="utf-8" style="margin-top: 1.4rem;">
-        <!-- Honeypot anti-spam: invisible para humanos; si un bot lo llena, Formspree descarta el mensaje -->
-        <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <!-- Asunto del correo que recibirás, con el nombre del remitente -->
-        <input type="hidden" name="_subject" value="New portfolio message from {{firstName}} {{lastName}}" />
-        <div class="form-row">
-          <div class="form-field">
-            <label for="firstName">First Name</label>
-            <input type="text" id="firstName" name="firstName" required />
-          </div>
-          <div class="form-field">
-            <label for="lastName">Last Name</label>
-            <input type="text" id="lastName" name="lastName" required />
-          </div>
-        </div>
-        <div class="form-field">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" required />
-        </div>
-        <div class="form-field">
-          <label for="company">Company/Organization (Optional)</label>
-          <input type="text" id="company" name="company" />
-        </div>
-        <div class="form-field">
-          <label for="subject">Subject</label>
-          <select id="subject" name="subject" required>
-            <option value="">Select a subject</option>
-            <option value="collaboration">Collaboration Opportunity</option>
-            <option value="job">Job Opportunity</option>
-            <option value="consultation">Design Consultation</option>
-            <option value="project">Project Inquiry</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="6" placeholder="Tell me about your project, idea, or how we might work together..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Message</button>
-        <p class="form-note">I typically respond within 24-48 hours. For urgent matters, please reach out via email directly.</p>
-      </form>
-    </section>
-
-    <!-- ═══════════ FAQ ═══════════ -->
-    <section class="reveal">
-      <p class="eyebrow">03 — FAQ</p>
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-item">
-        <h4>What types of projects do you work on?</h4>
-        <p>I work on a variety of game projects including mobile games, PC/console titles, VR experiences, and educational games. I'm particularly interested in projects that push creative boundaries or solve interesting design challenges.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Do you work with indie teams and studios?</h4>
-        <p>Absolutely! I love working with indie teams and have experience scaling my approach for teams of all sizes. Whether you're a solo developer or a mid-sized studio, I can adapt my workflow to fit your needs and budget.</p>
-      </div>
-      <div class="faq-item">
-        <h4>What's your typical project timeline?</h4>
-        <p>Project timelines vary greatly depending on scope and complexity. Design consultations might take a few weeks, while full game development can range from a few months to over a year. I always provide detailed timeline estimates during initial discussions.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Do you offer mentoring or educational services?</h4>
-        <p>Yes! I occasionally take on mentoring students and junior developers, and I'm available for workshops, talks, and educational consultations. If you're interested in learning game design, feel free to reach out.</p>
-      </div>
-    </section>
+  <main class="sp-container">
+    <article class="sp-window">
+      <header class="koi-window-bar">
+        <div class="koi-dots"><span class="koi-dot dot-close"></span><span class="koi-dot dot-amber"></span><span class="koi-dot dot-green"></span></div>
+        <div class="koi-bar-meta"><span class="koi-slot-badge" style="background:#FB7185">C2</span><span class="koi-bar-title">Contact</span></div>
+        <a href="index.html#C2" class="koi-nav-btn" style="text-decoration:none">Open in Machine ↗</a>
+      </header>
+      <div class="koi-accent-line"></div>
+      <div class="sp-window-body" id="sp-content"></div>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2020-2026 HUGO VALLADOLID · <span class="heart" id="egg-heart" title="♥">♥</span></p>
-  </footer>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <footer class="sp-footer">© 2020–2026 HUGO VALLADOLID · <a href="index.html" style="color:var(--accent);text-decoration:none">TBOXFINN JIHANKI</a></footer>
 
-<script>
-  document.documentElement.classList.add('js');
+  <script src="portfolio-data.js"></script>
+  <script>
+    (function () {
+      const D = window.PORTFOLIO_DATA;
+      let lang = localStorage.getItem('tbox_lang') || 'en';
+      let theme = localStorage.getItem('tbox_theme') || 'dark';
+      const t = (o) => (typeof o === 'string' ? o : (o?.[lang] ?? o?.en ?? ''));
 
-  (function initTheme() {
-    var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-    var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
-    var theme = read('theme');
-    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var current = theme || (systemDark ? 'night' : 'day');
-    document.body.classList.toggle('dark-mode', current === 'night');
-
-    var toggles = document.querySelectorAll('#theme-toggle, #mobile-theme-toggle');
-    toggles.forEach(function (btn) {
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        current = current === 'day' ? 'night' : 'day';
-        document.body.classList.toggle('dark-mode', current === 'night');
-        write('theme', current);
-        window.dispatchEvent(new CustomEvent('themechange', { detail: current }));
-      });
-    });
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-      if (!read('theme')) {
-        current = e.matches ? 'night' : 'day';
-        document.body.classList.toggle('dark-mode', current === 'night');
-        window.dispatchEvent(new CustomEvent('themechange', { detail: current }));
+      function toast(msg) {
+        const s = document.getElementById('toast-stack');
+        const el = document.createElement('div');
+        el.className = 'toast-msg';
+        el.textContent = msg;
+        s.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('is-show'));
+        setTimeout(() => { el.classList.remove('is-show'); setTimeout(() => el.remove(), 300); }, 3000);
       }
-    });
-  })();
-</script>
 
-<script src="scripts.js"></script>
-<script type="module" src="tower3d.js"></script>
+      function render() {
+        document.documentElement.setAttribute('lang', lang);
+        const L = D.ui[lang];
+        document.getElementById('sp-content').innerHTML = `
+          <div class="contact-grid">
+            <div style="display:flex;flex-direction:column;gap:0.9rem">
+              <div>
+                <p class="mono-label">C2 // ${L.ledSocials}</p>
+                <h1 style="font-family:'Fraunces',serif;font-size:clamp(1.7rem,3vw,2.2rem);margin:0.2rem 0 0.45rem">${L.contactTitle}</h1>
+                <p style="color:var(--muted);line-height:1.55">${L.contactSub}</p>
+              </div>
+              <div class="detail-card" style="display:flex;flex-direction:column;gap:0.65rem">
+                <a class="btn-koi btn-koi-primary" href="mailto:${D.profile.email}" style="justify-content:center">✉ ${D.profile.email}</a>
+                <div style="display:flex;flex-wrap:wrap;gap:0.45rem">${D.profile.socials.filter((s) => !s.copyValue).map((s) => `<a class="q-pill" href="${s.url}" target="_blank" rel="noopener noreferrer">${t(s.label)} ↗</a>`).join('')}</div>
+              </div>
+              <div class="detail-card">
+                <p class="mono-label" style="margin-bottom:0.55rem">${L.faqTitle}</p>
+                ${D.faq[lang].map((f) => `<div style="padding:0.5rem 0;border-bottom:1px dashed var(--border)"><h4 style="font-family:'Fraunces',serif;font-size:0.94rem;margin-bottom:0.2rem">${f.q}</h4><p style="font-size:0.84rem;color:var(--muted);line-height:1.45">${f.a}</p></div>`).join('')}
+              </div>
+            </div>
+            <form class="detail-card contact-form" id="sp-form" action="https://formspree.io/f/mzeprqve" method="POST" accept-charset="utf-8">
+              <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off" />
+              <input type="hidden" name="_subject" value="New portfolio message from {{firstName}} {{lastName}}" />
+              <div class="form-2col">
+                <div class="f-field"><label>${L.formFirst}</label><input name="firstName" type="text" required /></div>
+                <div class="f-field"><label>${L.formLast}</label><input name="lastName" type="text" required /></div>
+              </div>
+              <div class="f-field"><label>${L.formEmail}</label><input name="email" type="email" required /></div>
+              <div class="f-field"><label>${L.formCompany}</label><input name="company" type="text" /></div>
+              <div class="f-field"><label>${L.formSubject}</label><select name="subject" required><option value="">${L.formSubjectPlaceholder}</option>${L.formSubjects.map((o) => `<option value="${o.v}">${o.l}</option>`).join('')}</select></div>
+              <div class="f-field"><label>${L.formMessage}</label><textarea name="message" rows="5" placeholder="${L.formMessagePlaceholder}" required></textarea></div>
+              <button type="submit" class="btn-koi btn-koi-primary" style="justify-content:center">${L.formSend} →</button>
+            </form>
+          </div>
+        `;
+        document.getElementById('sp-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const f = e.target;
+          const b = f.querySelector('button[type="submit"]');
+          const orig = b.textContent;
+          b.disabled = true; b.textContent = L.formSending;
+          fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+            .then((r) => { if (!r.ok) throw new Error(); f.reset(); toast('✅ ' + L.formSent); })
+            .catch(() => toast('⚠️ ' + L.formError))
+            .finally(() => { b.disabled = false; b.textContent = orig; });
+        });
+      }
+      document.getElementById('sp-lang').addEventListener('click', () => {
+        lang = lang === 'en' ? 'es' : 'en';
+        localStorage.setItem('tbox_lang', lang);
+        render();
+      });
+      document.getElementById('sp-theme').addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('tbox_theme', theme);
+        document.documentElement.setAttribute('data-theme', theme);
+      });
+      render();
+    })();
+  </script>
 </body>
 </html>
