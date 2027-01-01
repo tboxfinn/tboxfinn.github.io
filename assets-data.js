@@ -104,19 +104,6 @@ const assetsData = [
     "link": "https://assetstore.unity.com/packages/package/384032"
   },
   {
-    "id": "dice-roller-pro",
-    "title": "Dice Roller Pro",
-    "description": "✔ Custom Editor Tools — Per-face rotation calibration directly in the Inspector. ... Whether you're building a board game, an RPG with dice mechanics, a dungeon...",
-    "image": "https://assetstorev1-prd-cdn.unity3d.com/key-image/7c0da3a1-a10a-4658-9ee0-6c7d7b4955d1.jpg",
-    "price": "$19.98",
-    "rating": "★★★★★",
-    "reviews": "New",
-    "tags": [
-      "Tools"
-    ],
-    "link": "https://assetstore.unity.com/packages/package/378300"
-  },
-  {
     "id": "multi-scene-manager",
     "title": "Multi Scene Manager",
     "description": "A lightweight, additive scene management system for Unity. It uses a fluent Builder Pattern API to handle complex multi-scene loading, unloading, and UI fades w...",
@@ -141,6 +128,19 @@ const assetsData = [
       "Tools"
     ],
     "link": "https://assetstore.unity.com/packages/package/371894"
+  },
+  {
+    "id": "smart-pool-pro",
+    "title": "Smart Pool Pro",
+    "description": "Auto Expand: Automatically grows memory for critical game objects. Recycle Oldest (Circular Buffer): The \"Bullet Hell\" standard. ... Old Way: Instantiate(prefab...",
+    "image": "https://assetstorev1-prd-cdn.unity3d.com/key-image/3521c418-8893-4e95-84fe-d9afdedb92c9.jpg",
+    "price": "$30.00",
+    "rating": "★★★★★",
+    "reviews": "New",
+    "tags": [
+      "Tools"
+    ],
+    "link": "https://assetstore.unity.com/packages/package/349950"
   },
   {
     "id": "modular-ui-pro",
@@ -169,17 +169,17 @@ const assetsData = [
     "link": "https://assetstore.unity.com/packages/package/380770"
   },
   {
-    "id": "smart-pool-pro",
-    "title": "Smart Pool Pro",
-    "description": "Auto Expand: Automatically grows memory for critical game objects. Recycle Oldest (Circular Buffer): The \"Bullet Hell\" standard. ... Old Way: Instantiate(prefab...",
-    "image": "https://assetstorev1-prd-cdn.unity3d.com/key-image/3521c418-8893-4e95-84fe-d9afdedb92c9.jpg",
-    "price": "$30.00",
+    "id": "dice-roller-pro",
+    "title": "Dice Roller Pro",
+    "description": "✔ Custom Editor Tools — Per-face rotation calibration directly in the Inspector. ... Whether you're building a board game, an RPG with dice mechanics, a dungeon...",
+    "image": "https://assetstorev1-prd-cdn.unity3d.com/key-image/7c0da3a1-a10a-4658-9ee0-6c7d7b4955d1.jpg",
+    "price": "$19.98",
     "rating": "★★★★★",
     "reviews": "New",
     "tags": [
       "Tools"
     ],
-    "link": "https://assetstore.unity.com/packages/package/349950"
+    "link": "https://assetstore.unity.com/packages/package/378300"
   },
   {
     "id": "modular-gacha-system",
